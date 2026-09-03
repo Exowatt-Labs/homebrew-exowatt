@@ -1,8 +1,8 @@
 require_relative "../lib/private_strategy"
 
 cask "p3-code" do
-  version "0.0.38-exowatt.23"
-  sha256 "3e941aa085ff4ef560c745a7a3e2976a235dd368395b7bb78c25b3062818cb9a"
+  version "0.0.38-exowatt.24"
+  sha256 "e2fef7dd9e71827ffb17aff4c897614a5f9a6c0eecbd7c2589c4ab1a5364561c"
 
   url "https://github.com/Exowatt-Labs/p3code/releases/download/v#{version}/P3-Code-#{version}-arm64.dmg",
       using: GitHubPrivateReleaseDownloadStrategy
