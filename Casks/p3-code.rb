@@ -1,8 +1,8 @@
 require_relative "../lib/private_strategy"
 
 cask "p3-code" do
-  version "0.0.40-exowatt.52"
-  sha256 "adc17775f0ce35cf274dde34685defa497c208e5b05e3f74fa133c55e68d0315"
+  version "0.0.40-exowatt.53"
+  sha256 "5298af1835b48eb4c754dc8f68a1145b337db51867dd21cc8052585e7c68d328"
 
   url "https://github.com/Exowatt-Labs/p3code/releases/download/v#{version}/P3-Code-#{version}-arm64.dmg",
       using: GitHubPrivateReleaseDownloadStrategy
@@ -21,7 +21,5 @@ cask "p3-code" do
   caveats <<~CAVEATS
     Internal unsigned build. Requires HOMEBREW_GITHUB_API_TOKEN with access to
     Exowatt-Labs/p3code to download (e.g. export HOMEBREW_GITHUB_API_TOKEN=$(gh auth token)).
-    Built for Phi v0.83.0-exo.35. An older Phi is updated automatically on launch;
-    nothing to do by hand.
   CAVEATS
 end
