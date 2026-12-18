@@ -1,6 +1,6 @@
 cask "utter" do
-  version "0.2.3"
-  sha256 "f94f8792958d7cb1a2b371c9e628c9b812f36ddbc035f8b6ea3ee5e0c3f340fa"
+  version "0.2.4"
+  sha256 "38bd33088fabd090133d231b9fd5a16992cdb53681d85fb70744698e72343728"
 
   url "https://github.com/Exowatt-Labs/utter/releases/download/v#{version}/Utter-#{version}-arm64.zip"
   name "Utter"
@@ -20,9 +20,10 @@ cask "utter" do
   app "Utter.app"
   binary "#{appdir}/Utter.app/Contents/MacOS/utter"
 
-  # Open the app right after install or upgrade (an upgrade quits it first).
+  # Open the app right after install or upgrade (an upgrade quits it first). Best effort:
+  # without a logged-in screen (ssh, CI) `open` fails, and that must not fail the install.
   postflight do
-    system_command "/usr/bin/open", args: ["-a", "#{appdir}/Utter.app"]
+    Kernel.system("/usr/bin/open", "-a", "#{appdir}/Utter.app", out: File::NULL, err: File::NULL)
   end
 
   uninstall quit: "com.exowatt.utter"
