@@ -1,6 +1,6 @@
 cask "utter" do
-  version "0.2.5"
-  sha256 "d7aa0d04e3451a9e37d76d9521837b756c23c01afc7c71b27d001e91fe795777"
+  version "0.2.6"
+  sha256 "494d01267cb57e0a51ff2b00e0097101999d911e2e4d154f9d4bebd6f9ae108e"
 
   url "https://github.com/Exowatt-Labs/utter/releases/download/v#{version}/Utter-#{version}-arm64.zip"
   name "Utter"
@@ -26,7 +26,13 @@ cask "utter" do
     Kernel.system("/usr/bin/open", "-a", "#{appdir}/Utter.app", out: File::NULL, err: File::NULL)
   end
 
-  uninstall quit: "com.exowatt.utter"
+  # Quitting the app stops Utter's own Postgres; this also stops one the CLI started.
+  uninstall quit:   "com.exowatt.utter",
+            script: {
+              executable:   "#{HOMEBREW_PREFIX}/opt/postgresql@18/bin/pg_ctl",
+              args:         ["-D", "#{Dir.home}/Library/Application Support/Utter/Postgres/data", "-m", "fast", "-w", "stop"],
+              must_succeed: false,
+            }
 
   zap trash: [
     "~/.config/utter",
