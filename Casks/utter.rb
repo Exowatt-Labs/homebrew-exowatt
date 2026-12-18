@@ -1,6 +1,6 @@
 cask "utter" do
-  version "0.2.2"
-  sha256 "1aac694625eb0e0ebc978457ab87e93812194cb3cb799f9e18a08da6416515a0"
+  version "0.2.3"
+  sha256 "f94f8792958d7cb1a2b371c9e628c9b812f36ddbc035f8b6ea3ee5e0c3f340fa"
 
   url "https://github.com/Exowatt-Labs/utter/releases/download/v#{version}/Utter-#{version}-arm64.zip"
   name "Utter"
@@ -14,9 +14,16 @@ cask "utter" do
 
   depends_on arch: :arm64
   depends_on macos: :sequoia
+  # History lives in a local PostgreSQL; the app starts it (brew services) on first launch.
+  depends_on formula: "postgresql@18"
 
   app "Utter.app"
   binary "#{appdir}/Utter.app/Contents/MacOS/utter"
+
+  # Open the app right after install or upgrade (an upgrade quits it first).
+  postflight do
+    system_command "/usr/bin/open", args: ["-a", "#{appdir}/Utter.app"]
+  end
 
   uninstall quit: "com.exowatt.utter"
 
@@ -30,15 +37,11 @@ cask "utter" do
   ]
 
   caveats <<~EOS
-    Open Utter once from Applications. It needs three permissions in System Settings >
-    Privacy & Security: Microphone, Accessibility and Input Monitoring, and walks you
-    through them. (Until the app has been opened, running `utter` shows macOS's
-    "downloaded from the Internet" prompt once.)
+    Utter is now open in the menu bar (waveform icon). Its setup window asks for
+    Microphone, Accessibility and Input Monitoring, downloads the speech model and
+    starts the local history database. Then hold Right Option and talk.
 
-    History is kept in a local PostgreSQL database. If you don't have one:
-      brew install postgresql@18 && brew services start postgresql@18
-
-    To check permissions, the database and the speech model:
+    To check everything:
       utter doctor
   EOS
 end
