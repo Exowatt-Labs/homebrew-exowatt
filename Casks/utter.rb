@@ -1,6 +1,6 @@
 cask "utter" do
-  version "0.2.0"
-  sha256 "18cb19394b9b024fc86bb81667d8dd2f88d5dff52179ff2eeb6f791713312883"
+  version "0.2.1"
+  sha256 "cabcd6ea593b79c255bde2f3fd8a2f477c9a669d0d2270f5945c2e24bd95bbd8"
 
   url "https://github.com/Exowatt-Labs/utter/releases/download/v#{version}/Utter-#{version}-arm64.zip"
   name "Utter"
