@@ -4,7 +4,7 @@
 class Phi < Formula
   desc "Exowatt's coding agent, a fork of pi"
   homepage "https://github.com/Exowatt-Labs/phi"
-  version "1.4.0-exo.57"
+  version "1.4.0-exo.58"
   license "MIT"
 
   livecheck do
@@ -13,22 +13,22 @@ class Phi < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/Exowatt-Labs/phi/releases/download/lkg/phi/v1.4.0-exo.57/phi-darwin-arm64.tar.gz"
-      sha256 "825981c19b25458d1220e8aa39801d711bea11b95bc2e780acddfe9d74943d5c"
+      url "https://github.com/Exowatt-Labs/phi/releases/download/lkg/phi/v1.4.0-exo.58/phi-darwin-arm64.tar.gz"
+      sha256 "b11926c5fc7f4af85162824c98fa31d3edae82103e9336d8e6eded82382172c5"
     end
     on_intel do
-      url "https://github.com/Exowatt-Labs/phi/releases/download/lkg/phi/v1.4.0-exo.57/phi-darwin-x64.tar.gz"
-      sha256 "b58a835d77a4c6a08047eeddb3dbb8f9a7036857b7c723aa9057431dcbd8a572"
+      url "https://github.com/Exowatt-Labs/phi/releases/download/lkg/phi/v1.4.0-exo.58/phi-darwin-x64.tar.gz"
+      sha256 "a4f10d6686deeb30a8de7004bd550c5b659a27677c11025014ff453b0a2d340f"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/Exowatt-Labs/phi/releases/download/lkg/phi/v1.4.0-exo.57/phi-linux-arm64.tar.gz"
-      sha256 "bf03c6557f33242fa515205a42cd1f6a6078c2102f06600f1896ad29526fba45"
+      url "https://github.com/Exowatt-Labs/phi/releases/download/lkg/phi/v1.4.0-exo.58/phi-linux-arm64.tar.gz"
+      sha256 "329e28ba452c64e19dabfdb12a8473fd45a2f9927086cc0bcb8f8789368124d3"
     end
     on_intel do
-      url "https://github.com/Exowatt-Labs/phi/releases/download/lkg/phi/v1.4.0-exo.57/phi-linux-x64.tar.gz"
-      sha256 "4ccbe6f54fe597039954cd7570105477ace3e23c8374bf6a770d9d61f49ec6fe"
+      url "https://github.com/Exowatt-Labs/phi/releases/download/lkg/phi/v1.4.0-exo.58/phi-linux-x64.tar.gz"
+      sha256 "76d5cf1eb9e8729ef5f02afac7291e0d8362db08394d21df8714f90b799393c9"
     end
   end
 
